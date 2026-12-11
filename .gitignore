@@ -1,0 +1,9 @@
+checkpoints/*.pt
+data/soccernet_v3/
+data/yolo_data/
+data/*.npy
+data/*.csv
+results/yolo_runs/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
