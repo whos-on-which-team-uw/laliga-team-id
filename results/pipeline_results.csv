@@ -1,0 +1,7 @@
+test set,decision,players,Without YOLO: club accuracy (%),YOLO detection recall (%),With YOLO: club accuracy on found players (%),With YOLO: end to end (%)
+seen matches,per player,6906,88.4,94.3,90.2,85.1
+seen matches (both clubs known),per player,6906,88.4,94.3,90.2,85.1
+seen matches (both clubs known),known match clubs,6906,94.1,94.3,95.1,89.7
+unseen matches,per player,9929,65.3,93.5,66.9,62.5
+unseen matches (both clubs known),per player,8410,60.6,93.5,62.5,58.4
+unseen matches (both clubs known),known match clubs,8410,79.6,93.5,80.8,75.6

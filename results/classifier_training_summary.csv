@@ -1,0 +1,5 @@
+Model,epochs,best validation accuracy (%),seen-match accuracy (%),unseen-match accuracy (%)
+MLP on jersey colors,30,40.39,67.65,47.98
+CNN from scratch,20,52.96,70.66,52.81
+CNN tuned with Optuna,20,54.84,81.36,59.92
+ResNet-18 transfer learning,8,59.24,88.44,65.30
