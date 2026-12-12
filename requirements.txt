@@ -12,4 +12,4 @@ optuna>=3.5
 tqdm>=4.66
 gdown>=5.1          # downloads the pre-trained models
 SoccerNet>=0.1.62   # only needed to download the data (src/main.py --steps data)
-huggingface_hub>=0.23
+huggingface_hub>=0.34   # provides the `hf auth login` command

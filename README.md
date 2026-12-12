@@ -135,7 +135,7 @@ Optuna search (12 trials, 6 stopped early by the median pruner) and the importan
 python demo/demo.py
 ```
 
-On the first run the two trained models (about 50 MB in total) are downloaded into `checkpoints/`. The demo then processes every image in `demo/samples/`:
+On the first run the two trained models (about 50 MB in total) are downloaded into `checkpoints/`. The demo then processes every image in `demo/samples/`, which contains six sample images from the **unseen test matches** (the true club is in each file name):
 
 * **full broadcast frames** (wider than tall): YOLO detects players, goalkeepers, referees and the ball, and each player gets a club name;
 * **single player crops** (taller than wide): the club classifier shows its top-3 clubs.
@@ -151,18 +151,29 @@ The same demo is available as a notebook: `demo/demo.ipynb`.
 
 ## Expected Output
 
-The terminal shows one line per image, for example
+The terminal shows one line per image. For the six included samples:
 
 ```
-frame_01.jpg      -> 18 players, 1 goalkeepers, 2 referees, 1 balls
-player_03.png     -> Barcelona (91 %)
-Saved 2 annotated images and predictions.csv to results/demo
+frame1_LasPalmas-RealMadrid.jpg          -> 22 players, 0 goalkeepers, 4 referees, 1 balls
+frame2_RealMadrid-AtlMadrid.jpg          -> 19 players, 0 goalkeepers, 2 referees, 0 balls
+frame3_RealMadrid-Betis_closeup.jpg      -> 2 players, 0 goalkeepers, 1 referees, 1 balls
+player1_AtlMadrid.jpg                    -> Atl. Madrid (65 %)
+player2_Valencia.jpg                     -> Valencia (47 %)
+player3_LasPalmas.jpg                    -> Las Palmas (99 %)
+
+Saved 6 annotated images and predictions.csv to results/demo
 ```
 
 and `results/demo/` contains
 
 * `<image>_result.jpg`: the image with colored boxes (yellow = player with its club name, green = goalkeeper, magenta = referee, red = ball), or for a player crop its top-3 clubs with probabilities;
 * `predictions.csv`: one row per detected box (role, detection confidence, club, club probability, box coordinates) or per crop (top-3 clubs).
+
+The output of our run is included in [`results/demo/`](results/demo/), for example `frame1_LasPalmas-RealMadrid_result.jpg`:
+
+![Demo output](results/demo/frame1_LasPalmas-RealMadrid_result.jpg)
+
+Most players get the right club (yellow Las Palmas, white Real Madrid); a few players in unusual poses are mislabeled (e.g. "Villarreal", "Espanyol" near the center circle). Numbers can differ slightly on another machine (CPU vs. GPU).
 
 ## Pre-trained Models
 
