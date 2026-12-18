@@ -224,6 +224,14 @@ All values are in [`src/config.py`](src/config.py).
 
 The full report notebook (all steps with their outputs and our answers to the analysis questions) is [`notebooks/Final_Project_GusAlghamdi_KarryCheng.ipynb`](notebooks/Final_Project_GusAlghamdi_KarryCheng.ipynb).
 
+## Limitations and future work
+
+**Kits and seasons.** Our unseen-match test spans several seasons (2014–2017), so many test kits never appear in training. This is the main source of error: clubs with new kits (Granada, Espanyol) score below 10%. When kits match, as in our seen-match test, ResNet-18 reaches 88.4% (94.1% with the two-club rule). A model trained and tested within one season would likely score close to that, but would need retraining each season. Next steps: clustering each frame's players into two kits before naming clubs, and training on more seasons so every kit is seen.
+
+**Frozen YOLO backbone (tested).** We also trained YOLOv8n with its pretrained COCO backbone frozen (`freeze=10` in Ultralytics), with the same settings and test matches as our main model. It was slightly worse overall: 80.0% vs. 81.3% mAP@0.5 on the unseen matches. Freezing hurt the hardest classes, the ball (62.8% vs. 66.6%) and goalkeepers (77.1% vs. 82.4%), because the frozen layers cannot adapt to tiny, blurry balls and varied goalkeeper kits, while referees improved (86.6% vs. 81.5%). Fine-tuning all layers is the better choice for our data. Full table: `results/yolo_frozen_vs_full.csv`; experiment notebook: `notebooks/YOLO_Frozen_Experiment_GusAlghamdi_KarryCheng.ipynb`.
+
+**The two-club rule and chance level.** When each player may only get one of the two clubs playing, a random guess already scores about 50%. Our 79.6% with the two-club rule (75.6% end to end) is therefore about 30 points above chance, similar to the gain of our 18-club result (65.3%) over always guessing the most common club (37.0%). The rule makes the task easier more than it makes the model better. A fair next baseline is a simple color-clustering method (k-means with two groups on each frame's player colors), which may already separate the two kits well; comparing against it would show how much deep learning really adds here.
+
 ## Acknowledgments
 
 * **SoccerNet-v3** dataset (frames, boxes and splits): A. Cioppa, A. Deliège, S. Giancola et al., *Scaling up SoccerNet with multi-view spatial localization and re-identification*, Scientific Data, 2022; and *SoccerNet-v2*, CVPR Workshops 2021. Frames used under the SoccerNet NDA for non-commercial research. [soccer-net.org](https://www.soccer-net.org/)
